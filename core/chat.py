@@ -36,7 +36,7 @@ class Chat:
                 response = await self.openRouter_service.chat_with_retry(
                     messages=self.messages,
                     tools=available_tools,
-                    max_tokens=4000,
+                    max_tokens=10000,
                     temperature=0.4,
                     max_retries=2
                 )

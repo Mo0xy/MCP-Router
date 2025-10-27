@@ -58,7 +58,7 @@ async def main():
         sys.exit(1)
     
     # Initialize OpenRouter client with improved settings
-    model = os.getenv("MODEL", "mistralai/mistral-7b-instruct")
+    model = os.getenv("MODEL", "deepseek/deepseek-chat-v3.1:free")
     print(f"{Fore.CYAN}Using OpenRouter model: {model}")
     print(f"{Fore.CYAN}Using OpenRouter API key: {api_key[:20]}...")
     

@@ -33,7 +33,7 @@ def get_job_requirements(job_id: str):
 
 def get_user_data_by_email(email: str) -> dict:
     "get user data from db by email"
-    query = "SELECT name, surname, semantic_profile, jobdescription FROM candidate_applications_view WHERE email = %s"
+    query = "SELECT name, surname, cv_content, jobdescription FROM candidate_applications_view WHERE email = %s"
     try:
         result = execute_query(query, (email,))
     except Exception as e:
