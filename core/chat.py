@@ -72,7 +72,7 @@ class Chat:
                             self.clients, tool_calls
                         )
 
-                        print(f"{Fore.YELLOW}Raw tool_results: {tool_results}")
+                        # print(f"{Fore.YELLOW}Raw tool_results: {tool_results}")
                         print(f"{Fore.GREEN}Tools executed: {len(tool_results)} results")
 
                         # Formatta come tool_result blocks per OpenRouter
@@ -99,7 +99,7 @@ class Chat:
                                 "content": str(content)
                             })
 
-                        print(f"{Fore.LIGHTYELLOW_EX}Tool result blocks: {tool_result_blocks}")
+                        # print(f"{Fore.LIGHTYELLOW_EX}Tool result blocks: {tool_result_blocks}")
 
                         # add_user_message ora gestisce automaticamente le liste di tool_result blocks
                         self.openRouter_service.add_user_message(self.messages, tool_result_blocks)
@@ -135,6 +135,6 @@ class Chat:
                 "Please try again with a simpler request."
             )
 
-        print("final text response before return", final_text_response)
+        # print("final text response before return", final_text_response)
 
         return final_text_response or "I apologize, but I couldn't generate a response."

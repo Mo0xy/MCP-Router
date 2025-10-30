@@ -133,7 +133,7 @@ class OpenRouterClient:
                 # Optionally handle tool_result blocks if needed
                 text_blocks.append(f"[Tool Result: {block.get('content', 'None')}]")
 
-            print(f"Extracted text block: {text_blocks}")
+            # print(f"Extracted text block: {text_blocks}")
         return "\n".join(text_blocks)
 
     def _convert_messages_to_openrouter_format(self, messages: List[Dict]) -> List[Dict]:
