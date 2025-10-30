@@ -20,7 +20,7 @@ class Chat:
 
     async def run(self, query: str) -> str:
         final_text_response = ""
-        max_iterations = 5 
+        max_iterations = 5
         iteration = 0
 
         await self._process_query(query)
@@ -104,10 +104,11 @@ class Chat:
                         # add_user_message ora gestisce automaticamente le liste di tool_result blocks
                         self.openRouter_service.add_user_message(self.messages, tool_result_blocks)
 
-                        final_text_response = tool_result_blocks
+                        final_text_response = str(tool_result_blocks[0].get("content", ""))
 
-                        print("final text response in while", final_text_response)
-                        break
+                        # print("final text response in while", final_text_response)
+                        if final_text_response:
+                            break
                     else:
                         print(f"{Fore.YELLOW}No tool calls found in response")
                         break
