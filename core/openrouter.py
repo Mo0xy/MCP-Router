@@ -113,9 +113,11 @@ class OpenRouterClient:
         }
         messages.append(assistant_message)
 
-    def text_from_message(self, message: OpenRouterMessage) -> str:
+    def text_from_message(self, message: Union[OpenRouterMessage, List[Dict[str, Any]]]) -> str:
         """Extracts text from an OpenRouter message"""
-        return self._extract_text_from_content(message.content)
+        return self._extract_text_from_content(message.content) \
+            if isinstance(message, OpenRouterMessage) \
+            else self._extract_text_from_content(message)
 
     def _extract_text_from_content(self, content: List[Dict[str, Any]]) -> str:
         """Extracts text from a list of content blocks"""
@@ -127,6 +129,11 @@ class OpenRouterClient:
                 text_blocks.append(block["text"])
             elif isinstance(block, str):
                 text_blocks.append(block)
+            elif isinstance(block, dict) and block.get("type") == "tool_result":
+                # Optionally handle tool_result blocks if needed
+                text_blocks.append(f"[Tool Result: {block.get('content', 'None')}]")
+
+            print(f"Extracted text block: {text_blocks}")
         return "\n".join(text_blocks)
 
     def _convert_messages_to_openrouter_format(self, messages: List[Dict]) -> List[Dict]:
