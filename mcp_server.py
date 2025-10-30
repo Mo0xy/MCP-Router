@@ -58,11 +58,11 @@ async def generate_interview_questions(email: str, context: Context, num_questio
     
     try:
         print("\n === Getting data from db...\n")
-        semantic_profile = row['semantic_profile']
+        cv_content = row['cv_content']
         job_description = row['jobdescription']
         name = row['name']
         surname = row['surname']
-        skills_text = safe_extract(semantic_profile, "semantic_profile")
+        skills_text = safe_extract(cv_content, "cv_content")
         job_description = safe_extract(job_description, "jobdescription")
     
     except Exception as e:

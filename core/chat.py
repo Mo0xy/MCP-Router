@@ -68,14 +68,46 @@ class Chat:
                             })
 
                     if tool_calls:
-
                         tool_results = await ToolManager.execute_tools_from_response(
                             self.clients, tool_calls
                         )
 
+                        print(f"{Fore.YELLOW}Raw tool_results: {tool_results}")
                         print(f"{Fore.GREEN}Tools executed: {len(tool_results)} results")
 
-                        self.openRouter_service.add_user_message(self.messages, tool_results)
+                        # Formatta come tool_result blocks per OpenRouter
+                        tool_result_blocks = []
+                        for i, result in enumerate(tool_results):
+                            # Estrai l'ID del tool
+                            tool_use_id = (
+                                    result.get("tool_use_id") or
+                                    result.get("id") or
+                                    tool_calls[i]["id"]
+                            )
+
+                            # Estrai il contenuto
+                            content = (
+                                    result.get("content") or
+                                    result.get("result") or
+                                    result.get("output") or
+                                    str(result)
+                            )
+
+                            tool_result_blocks.append({
+                                "type": "tool_result",
+                                "tool_use_id": tool_use_id,
+                                "content": str(content)
+                            })
+
+                        print(f"{Fore.LIGHTYELLOW_EX}Tool result blocks: {tool_result_blocks}")
+
+                        # add_user_message ora gestisce automaticamente le liste di tool_result blocks
+                        self.openRouter_service.add_user_message(self.messages, tool_result_blocks)
+
+                        final_text_response = tool_result_blocks
+
+                        print("final text response in while", final_text_response)
+                        break
                     else:
                         print(f"{Fore.YELLOW}No tool calls found in response")
                         break
@@ -101,5 +133,7 @@ class Chat:
                 "Conversation reached maximum iterations. "
                 "Please try again with a simpler request."
             )
+
+        print("final text response before return", final_text_response)
 
         return final_text_response or "I apologize, but I couldn't generate a response."

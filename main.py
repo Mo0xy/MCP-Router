@@ -1,7 +1,3 @@
-#!/usr/bin/env python3
-"""
-MCP Router - Main entry point
-"""
 import asyncio
 import sys
 import os

@@ -41,22 +41,59 @@ class OpenRouterClient:
             "Content-Type": "application/json",
         }
 
-    def add_user_message(self, messages: List[Dict], message: Union[str, OpenRouterMessage, Dict]):
-        """Adds a user message to the list of messages"""
+    def add_user_message(self, messages: List[Dict], message: Union[str, OpenRouterMessage, Dict, List[Dict]]):
+        """
+        Adds a user message to the list of messages.
+
+        Args:
+            messages: List of messages in the conversation
+            message: Can be:
+                - str: Plain text message
+                - OpenRouterMessage: Message object
+                - Dict: Message dictionary
+                - List[Dict]: Tool result blocks (for tool calling responses)
+        """
         if isinstance(message, OpenRouterMessage):
             # Extract text from the OpenRouter message
             content = self._extract_text_from_content(message.content)
+            user_message = {
+                "role": "user",
+                "content": content
+            }
+
+        elif isinstance(message, list):
+            # Se è una lista, verifica se sono tool_result blocks
+            if message and isinstance(message[0], dict) and message[0].get("type") == "tool_result":
+                # È una lista di tool_result blocks, mantieni il formato strutturato
+                user_message = {
+                    "role": "user",
+                    "content": message  # Passa direttamente la lista di blocchi
+                }
+            else:
+                # È una lista generica, estrai il testo
+                content = self._extract_text_from_content(message)
+                user_message = {
+                    "role": "user",
+                    "content": content
+                }
+
         elif isinstance(message, dict):
             content = message.get("content", "")
             if isinstance(content, list):
                 content = self._extract_text_from_content(content)
+            user_message = {
+                "role": "user",
+                "content": content
+            }
+
         else:
+            # Stringa o altro tipo convertibile
             content = str(message)
-        
-        user_message = {
-            "role": "user",
-            "content": content
-        }
+            user_message = {
+                "role": "user",
+                "content": content
+            }
+
         messages.append(user_message)
 
     def add_assistant_message(self, messages: List[Dict], message: Union[str, OpenRouterMessage, Dict]):
@@ -306,6 +343,9 @@ class OpenRouterClient:
             openrouter_tools.append(openrouter_tool)
         
         return openrouter_tools
+
+
+
 
     # Synchronous wrapper methods for compatibility with existing code
     def chat_sync(self, *args, **kwargs) -> OpenRouterMessage:

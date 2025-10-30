@@ -12,7 +12,7 @@ class Candidate:
 
 
 def get_candidate_data(candidate_id: str):
-    "take from db the cv_filename of the candidate then call the api to get the semantic profile of the cv"
+    "take from db the cv_filename of the candidate then call the api to get the name and surname of the cv"
     query = "SELECT name, surname FROM candidate_applications_view WHERE candidate_id = %s"
     try:
         result = execute_query(query, (candidate_id,))
@@ -115,6 +115,6 @@ if __name__ == "__main__":
     # if candidate_data:
     #     candidate_id, name, email, phone, skills = candidate_data[0]
     #     print(name)  # Prints the name of the candidate with ID 1
-    # print("\n", get_user_data_by_email("mario.rossi@example.com"))
+    print("\n", get_user_data_by_email("mario.rossi@example.com"))
     load_dotenv()
-    print(os.getenv("DB_HOST", "localhost"))
+    print(os.getenv("DB_HOST"))

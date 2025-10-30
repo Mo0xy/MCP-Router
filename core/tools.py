@@ -152,7 +152,7 @@ class ToolManager:
             # Search/analysis tools - very long
             "search": 45.0,
             "analyze": 60.0,
-            "generate_interview_questions": 60.0,
+            "generate_interview_questions": 120#60.0,
         }
 
         return timeout_map.get(tool_name, 25.0)  # Default 25 seconds
