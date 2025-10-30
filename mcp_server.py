@@ -1,7 +1,10 @@
 import asyncio
+import json
 import logging
 import os
 import sys
+from datetime import datetime
+
 import anyio
 from colorama import Fore
 from dotenv import load_dotenv
@@ -64,10 +67,9 @@ async def generate_interview_questions(email: str, context: Context, num_questio
         surname = row['surname']
         skills_text = safe_extract(cv_content, "cv_content")
         job_description = safe_extract(job_description, "jobdescription")
-    
+
     except Exception as e:
         print(f"Error extracting user data: {e}")
-        
         return f"Error extracting user data: {e}"
     
     try:
@@ -75,6 +77,10 @@ async def generate_interview_questions(email: str, context: Context, num_questio
         prompt = f"""
 You are an expert recruiter.
 Your task is to generate {num_questions} personalized interview questions for the following candidate.
+
+📌 Candidate Information:
+Name: {name} {surname}
+Email: {email}
 
 📌 Candidate's Skills:
 {skills_text}
@@ -92,7 +98,7 @@ Your task is to generate {num_questions} personalized interview questions for th
   * If you cannot communicate fluently in the detected language, default to English
   * Ensure complete linguistic consistency throughout your entire response
 
-- Begin your response with an appropriate introduction in the chosen language. Examples:
+- Begin your response with an appropriate introduction in the chosen language using the candidate's full name ({name} {surname}). Examples:
   * Italian: "Ecco {num_questions} domande personalizzate per il/la candidato/a {name} {surname}"
   * English: "Here are {num_questions} personalized questions for candidate {name} {surname}"
   * Spanish: "Aquí hay {num_questions} preguntas personalizadas para el/la candidato/a {name} {surname}"
@@ -114,7 +120,7 @@ Your task is to generate {num_questions} personalized interview questions for th
             system_prompt="You are a helpful research assistant.",
         )
         
-        print(f"\n{Fore.RED}Sampling result:", result.content)
+        # print(f"\n{Fore.RED}Sampling result:", result.content)
         
         if result.content.type == "text":
             if result.content.text:
@@ -125,7 +131,7 @@ Your task is to generate {num_questions} personalized interview questions for th
 
     except Exception as e:
         # logger.error(f"Error in generate_interview_questions: {e}")
-        print(f"Error during question generation: {str(e)}")
+        # print(f"Error during question generation: {str(e)}")
         return f"Error during question generation: {str(e)}"
 
 if __name__ == "__main__":

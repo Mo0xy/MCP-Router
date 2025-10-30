@@ -94,7 +94,7 @@ class MCPClient:
             # Extracts the text from the response
             response_text = self._openrouter_client.text_from_message(response)
 
-            print("\nresponse text:", response_text)
+            # print("\nresponse text:", response_text)
 
             print(f"{Fore.GREEN}✅ Sampling completed")
 
@@ -109,7 +109,7 @@ class MCPClient:
                 )
             )
 
-            print(f"msg_result: {msg_result}")
+            # print(f"msg_result: {msg_result}")
 
             return msg_result
 

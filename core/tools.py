@@ -107,7 +107,7 @@ class ToolManager:
             success = not is_error
 
             print(f"{Fore.GREEN}Tool '{tool_name}' executed successfully")
-            print(f"{Fore.GREEN}Result: {content}")
+            # print(f"{Fore.GREEN}Result: {content}")
 
             return {
                 "success": success,
